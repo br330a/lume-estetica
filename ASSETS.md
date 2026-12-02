@@ -27,14 +27,15 @@ As imagens a seguir foram geradas com a ferramenta de imagem do ChatGPT para est
 | `hero.webp` e `hero-mobile.webp` | Sala conceitual, abertura do site |
 | `espaco-1.webp` | Recorte da mesma sala, apresentação e galeria |
 | `espaco-2.webp` | Detalhe de toalhas e cosméticos fictícios |
-| `hidratacao.webp` | Aplicação ilustrativa de máscara facial |
+| `hidratacao.webp` | Aplicação ilustrativa de máscara facial em close |
+| `facial.webp` | Massagem facial manual ilustrativa |
 | `massagem.webp` | Massagem corporal ilustrativa |
-| `ritual.webp` | Cuidado facial e corporal conceitual |
+| `ritual.webp` | Toalhas, cerâmica, óleo e vegetação; representação conceitual do ritual |
 
-As cinco imagens originais foram convertidas em sete arquivos WebP locais, incluindo a versão mobile e um recorte da sala. A origem e o SHA-256 de cada arquivo estão registrados em `app/data/photo-sources.mjs`. O aviso de IA aparece na home, nos cuidados correspondentes, na galeria, no rodapé e na privacidade.
+A revisão V3 substitui hidratação, massagem facial e ritual com recortes individuais de imagens geradas por IA. As demais imagens geradas anteriormente são preservadas. A origem e o SHA-256 de cada arquivo estão registrados em `app/data/photo-sources.mjs`. O aviso de IA aparece na home, nos cuidados correspondentes, na galeria, no rodapé e na privacidade.
 
 ## Outras referências fotográficas
 
-Os seis arquivos editoriais restantes conservam a origem registrada anteriormente em `app/data/photo-sources.mjs` (Unsplash). Esses arquivos não foram substituídos nem revalidados nesta atualização. Não representam o estabelecimento fictício. Para adaptação comercial real, utilize imagens próprias ou autorizadas e revise direitos de personalidade e de propriedade. A equipe continua representada por iniciais.
+Os cinco arquivos editoriais restantes conservam a origem registrada anteriormente em `app/data/photo-sources.mjs` (Unsplash). Esses arquivos não foram substituídos nem revalidados nesta atualização. Não representam o estabelecimento fictício. Para adaptação comercial real, utilize imagens próprias ou autorizadas e revise direitos de personalidade e de propriedade. A equipe continua representada por iniciais.
 
-O importador `node scripts/import-photos.mjs` preserva e verifica os arquivos de IA, sem baixá-los de terceiros. A importação de referências anteriores só ocorre caso estejam ausentes. A atualização atual não exige download externo, desde que os seis arquivos anteriores estejam presentes. Os SVGs permanecem como fallback local.
+O importador `node scripts/import-photos.mjs` preserva e verifica os arquivos de IA, sem baixá-los de terceiros. A importação de referências anteriores só ocorre caso estejam ausentes. A atualização atual não exige download externo, desde que os cinco arquivos anteriores estejam presentes. Os SVGs permanecem como fallback local.

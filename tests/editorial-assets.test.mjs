@@ -23,7 +23,7 @@ test('cada fotografia importada tem arquivo WebP local válido, sem links extern
 });
 
 test('imagens de IA correspondem aos arquivos fornecidos e mantêm origem explícita',()=>{
-  const names=['hero','hidratacao','massagem','ritual','espaco-1','espaco-2'];
+  const names=['hero','hidratacao','facial','massagem','ritual','espaco-1','espaco-2'];
   assert.deepEqual(photoSources.filter(p=>p.origin==='ai').map(p=>p.name).sort(),names.sort());
   for(const name of names){
     assert(isAiImage(name));
