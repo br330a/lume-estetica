@@ -17,3 +17,9 @@ Todos os arquivos SVG abaixo foram desenhados programaticamente para este projet
 | social-preview.png | Compartilhamento, 1200 × 630 | Composição original, arte hero.svg |
 
 As ilustrações têm dimensões 960 × 720 e são vetoriais, dispensando variantes raster de resolução. Substituir por imagens fotográficas locais, otimizadas e com origem/permissão documentada na revisão visual final, caso se deseje seguir estritamente a direção de fotografia do planejamento.
+
+## Revisão editorial — fotografias
+
+O arquivo `app/data/photo-sources.mjs` registra a origem, autoria, identificador de imagem e finalidade de cada referência. As páginas individuais estavam disponíveis sob a licença padrão do Unsplash na consulta de dezembro de 2026 (https://unsplash.com/license). A licença permite uso comercial, mas direitos de personalidade, marcas e propriedades podem exigir autorizações adicionais. Não utilizar como representação do estúdio real, como endosso ou comprovação de atendimento. Antes de adaptar a um cliente real, substituir por fotos próprias/autorizadas. A equipe fictícia usa iniciais, não retratos de pessoas reais.
+
+`node scripts/import-photos.mjs` importa as fotos para arquivos WebP locais. A importação não foi executada integralmente no ambiente de criação por indisponibilidade de rede para os arquivos binários. O manifesto de uso local é atualizado após cada execução; as imagens SVG originais ficam como fallback, e a importação interrompe a validação se houver algum download pendente. Não há chamadas ao Unsplash durante a navegação.
