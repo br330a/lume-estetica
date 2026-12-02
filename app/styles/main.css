@@ -322,3 +322,13 @@ input[type=radio]:focus-visible{outline:2px solid var(--primary);outline-offset:
 .mobile-booking-selection{display:none}.step-title{font-size:clamp(1.8rem,3vw,2.45rem);letter-spacing:-.025em;scroll-margin-top:18px}
 @media(max-width:1000px){.mobile-booking-selection{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 15px;border-bottom:1px solid var(--border);margin-bottom:20px;font-size:13px}.mobile-booking-selection small{display:block;color:var(--muted);font-size:12px}.mobile-booking-selection .text-link{flex:none;font-size:12px}}
 @media(forced-colors:active){input[type=radio]{appearance:auto}input[type=radio]::before{display:none}}
+
+/* Créditos das imagens e composição editorial do espaço */
+.photo-credit{display:block;color:var(--muted);font-size:12px;line-height:1.5;font-weight:400;margin:8px 0;}
+.card-body>.photo-credit{margin:0 0 9px;}
+.detail-photo{margin:0;min-width:0;}
+.detail-photo>img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;}
+.space-photo-pair{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:center;}
+.space-photo .space-photo-pair img:first-child{aspect-ratio:1.1;}
+.space-photo .space-photo-pair img:last-child{aspect-ratio:4/5;}
+@media(max-width:760px){.detail-photo>img{aspect-ratio:4/3}.space-photo-pair{gap:8px;}}

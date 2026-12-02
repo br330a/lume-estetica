@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { photoSources } from '../app/data/photo-sources.mjs';
+import { photoSources, heroMobile } from '../app/data/photo-sources.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = join(root, 'public', 'images', 'editorial');
@@ -15,7 +16,9 @@ for (const item of photoSources) {
   try {
     let bytes;
     try { bytes = await readFile(file); } catch { /* Download when absent. */ }
-    if (!bytes || !isWebp(bytes)) {
+    if (item.origin === 'ai') {
+      if (!bytes || !isWebp(bytes) || createHash('sha256').update(bytes).digest('hex') !== item.sha256) throw new Error('Imagem gerada por IA ausente ou modificada. Restaure-a pelo ZIP de atualização.');
+    } else if (!bytes || !isWebp(bytes)) {
       const url = new URL(`https://images.unsplash.com/${imageId}`);
       url.search = new URLSearchParams({ w: String(width), h: String(Math.round(width * .8)), fit: 'crop', crop: 'entropy', fm: 'webp', q: '76' }).toString();
       const response = await globalThis.fetch(url, { signal: globalThis.AbortSignal.timeout(30000) });
@@ -32,6 +35,10 @@ for (const item of photoSources) {
   }
 }
 const missing = photoSources.filter(item => !mapping[item.name]);
+const mobile = await readFile(join(dir, 'hero-mobile.webp')).catch(() => null);
+if (!mobile || !isWebp(mobile) || createHash('sha256').update(mobile).digest('hex') !== heroMobile.sha256) {
+  throw new Error('Variante mobile da imagem de IA ausente ou modificada. Restaure-a pelo ZIP.');
+}
 // Persist successful imports, retaining the existing SVG fallback for missing assets.
 await writeFile(`${manifest}.tmp`, `// Gerado por scripts/import-photos.mjs. Imagens locais.\nexport const photos = ${JSON.stringify(mapping, null, 2)};\n`);
 await rename(`${manifest}.tmp`, manifest);

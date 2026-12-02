@@ -14,12 +14,27 @@ Todos os arquivos SVG abaixo foram desenhados programaticamente para este projet
 | images/espaco-1.svg a espaco-5.svg | Galeria ilustrativa | Original, scripts/make-art.py |
 | images/helena.svg e marina.svg | Personagens fictícias | Original, scripts/make-art.py |
 | favicon.svg | Monograma L | Original |
-| social-preview.png | Compartilhamento, 1200 × 630 | Composição original, arte hero.svg |
+| social-preview.png | Compartilhamento, 1200 × 630 | Composição tipográfica original |
 
 As ilustrações têm dimensões 960 × 720 e são vetoriais, dispensando variantes raster de resolução. Substituir por imagens fotográficas locais, otimizadas e com origem/permissão documentada na revisão visual final, caso se deseje seguir estritamente a direção de fotografia do planejamento.
 
-## Revisão editorial — fotografias
+## Imagens geradas por inteligência artificial
 
-O arquivo `app/data/photo-sources.mjs` registra a origem, autoria, identificador de imagem e finalidade de cada referência. As páginas individuais estavam disponíveis sob a licença padrão do Unsplash na consulta de dezembro de 2026 (https://unsplash.com/license). A licença permite uso comercial, mas direitos de personalidade, marcas e propriedades podem exigir autorizações adicionais. Não utilizar como representação do estúdio real, como endosso ou comprovação de atendimento. Antes de adaptar a um cliente real, substituir por fotos próprias/autorizadas. A equipe fictícia usa iniciais, não retratos de pessoas reais.
+As imagens a seguir foram geradas com a ferramenta de imagem do ChatGPT para esta demonstração, em dezembro de 2026. São cenas fictícias, não fotografias documentais de um estúdio, clientes, profissionais, produtos ou resultados reais.
 
-`node scripts/import-photos.mjs` importa as fotos para arquivos WebP locais. A importação não foi executada integralmente no ambiente de criação por indisponibilidade de rede para os arquivos binários. O manifesto de uso local é atualizado após cada execução; as imagens SVG originais ficam como fallback, e a importação interrompe a validação se houver algum download pendente. Não há chamadas ao Unsplash durante a navegação.
+| Arquivo em `public/images/editorial/` | Finalidade |
+| --- | --- |
+| `hero.webp` e `hero-mobile.webp` | Sala conceitual, abertura do site |
+| `espaco-1.webp` | Recorte da mesma sala, apresentação e galeria |
+| `espaco-2.webp` | Detalhe de toalhas e cosméticos fictícios |
+| `hidratacao.webp` | Aplicação ilustrativa de máscara facial |
+| `massagem.webp` | Massagem corporal ilustrativa |
+| `ritual.webp` | Cuidado facial e corporal conceitual |
+
+As cinco imagens originais foram convertidas em sete arquivos WebP locais, incluindo a versão mobile e um recorte da sala. A origem e o SHA-256 de cada arquivo estão registrados em `app/data/photo-sources.mjs`. O aviso de IA aparece na home, nos cuidados correspondentes, na galeria, no rodapé e na privacidade.
+
+## Outras referências fotográficas
+
+Os seis arquivos editoriais restantes conservam a origem registrada anteriormente em `app/data/photo-sources.mjs` (Unsplash). Esses arquivos não foram substituídos nem revalidados nesta atualização. Não representam o estabelecimento fictício. Para adaptação comercial real, utilize imagens próprias ou autorizadas e revise direitos de personalidade e de propriedade. A equipe continua representada por iniciais.
+
+O importador `node scripts/import-photos.mjs` preserva e verifica os arquivos de IA, sem baixá-los de terceiros. A importação de referências anteriores só ocorre caso estejam ausentes. A atualização atual não exige download externo, desde que os seis arquivos anteriores estejam presentes. Os SVGs permanecem como fallback local.
